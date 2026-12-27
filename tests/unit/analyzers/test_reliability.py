@@ -16,8 +16,11 @@ from pipeline_doctor.core.models import (
 def make_run(jobs):
     start = datetime.now(UTC)
     run = PipelineRun(
-        id=uuid4(), pipeline_id=uuid4(), number=1,
-        status=PipelineStatus.SUCCESS, started_at=start,
+        id=uuid4(),
+        pipeline_id=uuid4(),
+        number=1,
+        status=PipelineStatus.SUCCESS,
+        started_at=start,
         completed_at=start + timedelta(minutes=10),
     )
     run.jobs = jobs
@@ -27,9 +30,13 @@ def make_run(jobs):
 def make_job(name="build", status=PipelineStatus.SUCCESS, metadata=None, steps=None):
     start = datetime.now(UTC)
     return PipelineJob(
-        id=uuid4(), name=name, status=status, started_at=start,
+        id=uuid4(),
+        name=name,
+        status=status,
+        started_at=start,
         completed_at=start + timedelta(minutes=5),
-        metadata=metadata or {}, steps=steps or [],
+        metadata=metadata or {},
+        steps=steps or [],
     )
 
 
@@ -54,7 +61,9 @@ async def test_multiple_retries_is_error():
 
 async def test_step_retry_reported():
     step = PipelineStep(
-        id=uuid4(), name="test", status=PipelineStatus.SUCCESS,
+        id=uuid4(),
+        name="test",
+        status=PipelineStatus.SUCCESS,
         metadata={"retry_count": 2},
     )
     result = await ReliabilityAnalyzer().analyze(make_run([make_job(steps=[step])]))

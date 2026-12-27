@@ -16,8 +16,11 @@ from pipeline_doctor.core.models import (
 def make_run(jobs, duration=3600):
     start = datetime.now(UTC)
     run = PipelineRun(
-        id=uuid4(), pipeline_id=uuid4(), number=1,
-        status=PipelineStatus.SUCCESS, started_at=start,
+        id=uuid4(),
+        pipeline_id=uuid4(),
+        number=1,
+        status=PipelineStatus.SUCCESS,
+        started_at=start,
         completed_at=start + timedelta(seconds=duration),
         duration_seconds=duration,
     )
@@ -28,9 +31,13 @@ def make_run(jobs, duration=3600):
 def make_job(name, status=PipelineStatus.SUCCESS, duration=600, steps=None):
     start = datetime.now(UTC)
     return PipelineJob(
-        id=uuid4(), name=name, status=status, started_at=start,
+        id=uuid4(),
+        name=name,
+        status=status,
+        started_at=start,
         completed_at=start + timedelta(seconds=duration),
-        duration_seconds=duration, steps=steps or [],
+        duration_seconds=duration,
+        steps=steps or [],
     )
 
 
@@ -69,8 +76,11 @@ async def test_parallelization_opportunity():
 
 async def test_missing_dependency_caching():
     step = PipelineStep(
-        id=uuid4(), name="install", status=PipelineStatus.SUCCESS,
-        duration_seconds=300, logs="running pip install -r requirements.txt",
+        id=uuid4(),
+        name="install",
+        status=PipelineStatus.SUCCESS,
+        duration_seconds=300,
+        logs="running pip install -r requirements.txt",
     )
     result = await CostAnalyzer().analyze(make_run([make_job("build", steps=[step])]))
     cache = [f for f in result.findings if f.title == "Missing dependency caching"]
